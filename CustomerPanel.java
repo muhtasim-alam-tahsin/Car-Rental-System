@@ -156,13 +156,13 @@ public class CustomerPanel extends JFrame{
             rentVehicleButton.setFont(new Font("Arial", Font.BOLD, 14));
             leftPanel.add(rentVehicleButton,gbc);
 
-            // 1. Initialize data and models FIRST
+            //Initialize data and models
             services = new CarRentalServices(); 
             String[] cols = {"ID", "Model", "Category"};
             tableModel = new DefaultTableModel(cols, 0); 
 
-            // 2. Initialize the table
-            vehicleTable = new JTable(tableModel); // Use the class field
+            // Initialize the table
+            vehicleTable = new JTable(tableModel); 
             JScrollPane scroll = new JScrollPane(vehicleTable);
 
             rentVehicleButton.addActionListener(e -> {
@@ -179,14 +179,14 @@ public class CustomerPanel extends JFrame{
 
                     Car selected = services.getCarById(carId);
                     if (selected != null) {
-                        // 1. Update the state
+                        // Update the state
                         selected.setAvailable(false);
                         selected.setRentedBy(customer.getUsername());
                         System.out.println("DEBUG: Renting car to user: " + customer.getUsername());
 
                         services.save(); 
                         System.out.println("--- Updated Car Status ---");
-                        for (Car c : services.getAllVehicles()) { 
+                        for (Car c: services.getAllVehicles()) { 
                             System.out.println("ID: " + c.getId() + 
                                             " | Available: " + c.isAvailable() + 
                                             " | Renter: " + c.getRentedBy());
@@ -194,7 +194,7 @@ public class CustomerPanel extends JFrame{
 
                         JOptionPane.showMessageDialog(this, "Success! Rented: " + selected.getModel());
 
-                        // 4. UI Refresh
+                        //UI Refresh
                         updateVehicleTable((String) carCategories.getSelectedItem());
                     }
                 } else {
@@ -203,7 +203,7 @@ public class CustomerPanel extends JFrame{
             }
         });
 
-            // 4. LOAD THE DATA LAST (after UI components are ready)
+            // LOAD THE DATA LAST (after UI components are ready)
             String initialCat = (String) carCategories.getSelectedItem();
             updateVehicleTable(initialCat);
 
@@ -262,7 +262,6 @@ public class CustomerPanel extends JFrame{
         private void updateVehicleTable(String category) {
             tableModel.setRowCount(0); 
             
-            // Debug: This prints to your IDE console (not the UI)
             java.util.List<Car> cars = services.getAvailableByCategory(category);
             System.out.println("Searching for: [" + category + "] | Found: " + cars.size());
 
@@ -283,15 +282,3 @@ public class CustomerPanel extends JFrame{
     }
 }
 
-
-
-// private void updateVehicleTable(String category) {
-        //     tableModel.setRowCount(0);
-
-        //     for (Car c : services.getAvailableByCategory(category)) {
-        //         tableModel.addRow(new Object[]{
-        //             // c.getId(), c.getModel(), c.getCategory()
-        //             c.toString()
-        //         });
-        //     }
-        // }
